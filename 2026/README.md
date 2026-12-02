@@ -20,6 +20,7 @@ bun dev 3       # same as `day`, rerun on every save
 bun test 03     # run day 03's sample tests
 bun test:watch 03  # same, rerun on every save
 bun input 3     # download input only (--force to refetch)
+bun puzzle 3    # print the puzzle text as your account sees it, part 2 included once unlocked
 bun submit 3 1  # run part 1 on the real input and submit the answer
 bun submit 3 1 12345  # submit a specific answer
 ```

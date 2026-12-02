@@ -64,7 +64,8 @@ export async function aocFetch(
     fail('set ADVENT_OF_CODE_SESSION_TOKEN in .env (see .env.example)');
   }
 
-  return fetch(`https://adventofcode.com/${YEAR}/day/${day}/${endpoint}`, {
+  const path = [YEAR, 'day', day, endpoint].filter(Boolean).join('/');
+  return fetch(`https://adventofcode.com/${path}`, {
     ...init,
     headers: {
       ...init.headers,

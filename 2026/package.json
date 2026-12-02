@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "submit": "bun scripts/submit.ts",
-    "test:watch": "bun test --watch"
+    "test:watch": "bun test --watch",
+    "puzzle": "bun scripts/puzzle.ts"
   },
   "devDependencies": {
     "bun-types": "^1.4.5",

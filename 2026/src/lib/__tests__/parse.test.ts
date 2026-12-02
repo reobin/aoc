@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { blocks, ints, lines } from '@/lib/parse';
+import { blocks, chars, ints, lines } from '@/lib/parse';
 
 describe('lines', () => {
   test('drops the trailing newline', () => {
@@ -21,5 +21,11 @@ describe('ints', () => {
 
   test('returns an empty list without numbers', () => {
     expect(ints('abc')).toEqual([]);
+  });
+});
+
+describe('chars', () => {
+  test('splits into characters without the trailing newline', () => {
+    expect(chars('roy\n')).toEqual(['r', 'o', 'y']);
   });
 });
