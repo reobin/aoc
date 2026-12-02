@@ -1,0 +1,21 @@
+{
+  "name": "aoc-2026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "new": "bun scripts/new.ts",
+    "input": "bun scripts/input.ts",
+    "day": "bun scripts/run.ts",
+    "dev": "bun --watch scripts/run.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "submit": "bun scripts/submit.ts",
+    "test:watch": "bun test --watch"
+  },
+  "devDependencies": {
+    "bun-types": "^1.4.5",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2"
+  }
+}
