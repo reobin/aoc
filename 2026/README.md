@@ -34,7 +34,7 @@ Puzzles unlock at midnight EST. Inputs are gitignored since AoC asks for them no
 ```
 src/days/03/index.ts       part1 / part2
 src/days/03/index.test.ts  sample tests
-src/lib/                   parse, math, point, grid helpers (import from '@/lib/...')
+src/lib/                   parse, numbers, collections, point, grid helpers (import from '@/lib/...')
 input/03.txt               puzzle input (gitignored)
 scripts/                   new, input, run
 ```
