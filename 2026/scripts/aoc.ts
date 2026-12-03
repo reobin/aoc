@@ -31,7 +31,7 @@ function today(): number | null {
 export function parseDay(arg: string | undefined): number {
   const day = arg === undefined ? today() : Number(arg);
   if (day === null) fail('no day given and it is not december 2026');
-  if (!Number.isInteger(day) || day < 1 || day > 25)
+  if (!Number.isInteger(day) || day < 1 || day > 12)
     fail(`invalid day: ${arg}`);
   return day;
 }
