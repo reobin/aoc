@@ -1,9 +1,9 @@
 // https://adventofcode.com/2026/day/3
 
-import { Grid } from '@/lib/grid';
-import { Point } from '@/lib/point';
+import { Grid } from "@/lib/grid";
+import { Point } from "@/lib/point";
 
-const TREE = '#';
+const TREE = "#";
 
 export function part1(input: string) {
   return countSquares(input, ({ x, y }) => x > 0 && y === 0);

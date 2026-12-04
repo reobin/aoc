@@ -1,6 +1,6 @@
-import { describe, expect, test } from 'bun:test';
+import { describe, expect, test } from "bun:test";
 
-import { part1, part2 } from '.';
+import { part1, part2 } from ".";
 
 const sample = `57
 57
@@ -24,14 +24,14 @@ const sample = `57
 43
 76`;
 
-describe('part 1', () => {
-  test('sample', () => {
+describe("part 1", () => {
+  test("sample", () => {
     expect(part1(sample)).toBe(186276);
   });
 });
 
-describe('part 2', () => {
-  test('sample', () => {
+describe("part 2", () => {
+  test("sample", () => {
     expect(part2(sample)).toBe(193050);
   });
 });

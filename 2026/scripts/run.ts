@@ -1,12 +1,12 @@
-import { parseArgs } from 'node:util';
+import { parseArgs } from "node:util";
 
-import { loadPart, parseDay, parsePart, readInput } from './aoc';
+import { loadPart, parseDay, parsePart, readInput } from "./aoc";
 
 const { values, positionals } = parseArgs({
   args: process.argv.slice(2),
   options: {
-    part: { type: 'string', short: 'p' },
-    input: { type: 'string', short: 'i' },
+    part: { type: "string", short: "p" },
+    input: { type: "string", short: "i" },
   },
   allowPositionals: true,
 });

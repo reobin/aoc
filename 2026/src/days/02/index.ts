@@ -1,10 +1,10 @@
 // https://adventofcode.com/2026/day/2
 
-import { Collections } from '@/lib/collections';
-import { Numbers } from '@/lib/numbers';
-import { Parse } from '@/lib/parse';
+import { Collections } from "@/lib/collections";
+import { Numbers } from "@/lib/numbers";
+import { Parse } from "@/lib/parse";
 
-const WAYPOINTS: string[] = ['r', 'o', 'y', 'g', 'b', 'v'];
+const WAYPOINTS: string[] = ["r", "o", "y", "g", "b", "v"];
 const LOOP_COUNT = WAYPOINTS.length;
 
 export function part1(input: string) {
@@ -16,7 +16,7 @@ export function part2(input: string) {
 }
 
 function travel(program: string[]): number {
-  let current = 'r';
+  let current = "r";
   let total = 0;
 
   for (const instruction of program) {
@@ -29,8 +29,8 @@ function travel(program: string[]): number {
 
 function rearrange(program: string[]): string[] {
   const remaining = Collections.counts(program);
-  let result = '';
-  let current = 'r';
+  let result = "";
+  let current = "r";
 
   while (remaining.size > 0) {
     current = pickNext(current, remaining);
@@ -47,7 +47,7 @@ function pickNext(
   tries = LOOP_COUNT,
 ): string {
   if (tries === 0) {
-    throw new Error('no instructions left');
+    throw new Error("no instructions left");
   }
 
   if (remaining.has(color)) {

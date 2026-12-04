@@ -1,11 +1,11 @@
-import { Parse } from './parse';
-import { Point } from './point';
+import { Parse } from "./parse";
+import { Point } from "./point";
 
 export class Grid {
   constructor(public cells: string[][]) {}
 
   static parse(input: string): Grid {
-    return new Grid(Parse.lines(input).map(line => line.split('')));
+    return new Grid(Parse.lines(input).map(line => line.split("")));
   }
 
   get height(): number {
@@ -37,6 +37,6 @@ export class Grid {
   }
 
   print() {
-    console.log(this.cells.map(row => row.join('')).join('\n') + '\n');
+    console.log(this.cells.map(row => row.join("")).join("\n") + "\n");
   }
 }
