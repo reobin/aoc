@@ -1,6 +1,6 @@
 export const Parse = {
   lines(input: string): string[] {
-    return input.trim().split('\n');
+    return input.trim().split("\n");
   },
 
   blocks(input: string): string[] {

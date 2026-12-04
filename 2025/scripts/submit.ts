@@ -5,10 +5,10 @@ import {
   parseDay,
   parsePart,
   readInput,
-} from './aoc';
+} from "./aoc";
 
 const [dayArg, partArg, answerArg] = process.argv.slice(2);
-if (!dayArg || !partArg) fail('usage: bun submit <day> <part> [answer]');
+if (!dayArg || !partArg) fail("usage: bun submit <day> <part> [answer]");
 
 const day = parseDay(dayArg);
 const part = parsePart(partArg);
@@ -20,7 +20,7 @@ if (answer === undefined) {
   if (
     result === undefined ||
     result === null ||
-    result === '' ||
+    result === "" ||
     result === 0
   ) {
     fail(
@@ -32,9 +32,9 @@ if (answer === undefined) {
 
 console.log(`submitting day ${day} part ${part}: ${answer}`);
 
-const res = await aocFetch(day, 'answer', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+const res = await aocFetch(day, "answer", {
+  method: "POST",
+  headers: { "Content-Type": "application/x-www-form-urlencoded" },
   body: new URLSearchParams({ level: String(part), answer }),
 });
 if (!res.ok) fail(`submit failed: ${res.status} ${(await res.text()).trim()}`);
@@ -42,8 +42,8 @@ if (!res.ok) fail(`submit failed: ${res.status} ${(await res.text()).trim()}`);
 const html = await res.text();
 const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? html;
 const message = article
-  .replace(/<[^>]+>/g, '')
-  .replace(/\s+/g, ' ')
+  .replace(/<[^>]+>/g, "")
+  .replace(/\s+/g, " ")
   .trim();
 
 console.log(message);
