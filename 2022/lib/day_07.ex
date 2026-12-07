@@ -54,7 +54,7 @@ defmodule AoC2022.Day07 do
     Map.put(state, dir, child)
   end
 
-  defp cd(dir, ".."), do: Enum.slice(dir, 0..-2)
+  defp cd(dir, ".."), do: Enum.drop(dir, -1)
   defp cd(dir, d), do: dir ++ [d]
 
   defp list_directories(tree) do
