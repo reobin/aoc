@@ -22,9 +22,9 @@ defmodule AoC.String do
   @doc """
   Replaces the value at a range
   """
-  def replace_at(value, first..last, replacement) do
-    a = String.slice(value, 0..(first - 1))
-    b = String.slice(value, (last + 1)..-1)
+  def replace_at(value, first..last//_, replacement) do
+    a = String.slice(value, 0..(first - 1)//1)
+    b = String.slice(value, (last + 1)..-1//1)
     a <> replacement <> b
   end
 end

@@ -68,9 +68,12 @@ defmodule AoC.Point do
   Returns all points adjacent to a point.
   """
   @spec neighbors(point()) :: [point()]
+  @spec neighbors(point_3d()) :: [point_3d()]
   def neighbors({x, y}), do: neighbors({x, y}, 4)
+  def neighbors({x, y, z}), do: neighbors({x, y, z}, 6)
 
   @spec neighbors(point(), integer()) :: [point()]
+  @spec neighbors(point_3d(), integer()) :: [point_3d()]
   def neighbors({x, y}, 4), do: [{x, y - 1}, {x + 1, y}, {x, y + 1}, {x - 1, y}]
 
   def neighbors({x, y}, 8),
@@ -85,10 +88,6 @@ defmodule AoC.Point do
       {x - 1, y - 1}
     ]
 
-  @spec neighbors(point_3d()) :: [point_3d()]
-  def neighbors({x, y, z}), do: neighbors({x, y, z}, 6)
-
-  @spec neighbors(point_3d(), integer()) :: [point_3d()]
   def neighbors({x, y, z}, 6),
     do: [
       {x + 1, y, z},
