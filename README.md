@@ -3,7 +3,7 @@
 <!-- progress:start, rewritten by `bun scripts/progress.ts` -->
 | Year | Language | Days |
 | --- | --- | --- |
-| [2026](2026) | typescript | ████░░░░░░ 5/12 |
+| [2026](2026) | typescript | █████░░░░░ 6/12 |
 | [2025](2025) | typescript | █░░░░░░░░░ 1/12 |
 | 2024 | | - |
 | [2023](2023) | typescript | ██░░░░░░░░ 4/25 |

@@ -27,3 +27,67 @@ describe("Grid", () => {
     expect(grid.findAll("z")).toEqual([]);
   });
 });
+
+describe("grid transforms", () => {
+  const grid = new Grid([
+    [1, 2, 3],
+    [4, 5, 6],
+  ]);
+
+  test("rotates clockwise", () => {
+    expect(grid.rotate("clockwise").cells).toEqual([
+      [4, 1],
+      [5, 2],
+      [6, 3],
+    ]);
+  });
+
+  test("rotates counterclockwise", () => {
+    expect(grid.rotate("counterclockwise").cells).toEqual([
+      [3, 6],
+      [2, 5],
+      [1, 4],
+    ]);
+  });
+
+  test("flips left to right", () => {
+    expect(grid.flip("left-right").cells).toEqual([
+      [3, 2, 1],
+      [6, 5, 4],
+    ]);
+  });
+
+  test("flips top to bottom", () => {
+    expect(grid.flip("top-bottom").cells).toEqual([
+      [4, 5, 6],
+      [1, 2, 3],
+    ]);
+  });
+
+  test("handles empty grids", () => {
+    const empty = new Grid([]);
+    expect(empty.rotate("clockwise").cells).toEqual([]);
+    expect(empty.flip("top-bottom").cells).toEqual([]);
+  });
+
+  test("rejects uneven rows when rotating", () => {
+    const uneven = new Grid([[1, 2], [3]]);
+    expect(() => uneven.rotate("clockwise")).toThrow("uneven rows");
+  });
+
+  test("returns independent rows", () => {
+    const before = structuredClone(grid.cells);
+    const results = [
+      grid.rotate("clockwise"),
+      grid.rotate("counterclockwise"),
+      grid.flip("left-right"),
+      grid.flip("top-bottom"),
+    ];
+
+    for (const result of results) {
+      result.cells[0][0] = 0;
+    }
+
+    expect(grid.cells).toEqual(before);
+  });
+});
