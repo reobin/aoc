@@ -26,6 +26,31 @@ describe("Grid", () => {
     ]);
     expect(grid.findAll("z")).toEqual([]);
   });
+
+  test("entries in reading order", () => {
+    expect(grid.entries()).toEqual([
+      [new Point(0, 0), "a"],
+      [new Point(1, 0), "b"],
+      [new Point(0, 1), "c"],
+      [new Point(1, 1), "d"],
+    ]);
+  });
+
+  test("set writes one cell", () => {
+    const copy = Grid.parse("ab\ncd\n");
+    copy.set(new Point(0, 1), "z");
+    expect(copy.cells).toEqual([
+      ["a", "b"],
+      ["z", "d"],
+    ]);
+  });
+
+  test("clone returns independent rows", () => {
+    const copy = grid.clone();
+    copy.set(new Point(0, 0), "z");
+    expect(copy.get(new Point(0, 0))).toBe("z");
+    expect(grid.get(new Point(0, 0))).toBe("a");
+  });
 });
 
 describe("grid transforms", () => {

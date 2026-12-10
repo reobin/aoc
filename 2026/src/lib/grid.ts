@@ -24,10 +24,24 @@ export class Grid<T> {
     return this.get(point) === value;
   }
 
+  set({ x, y }: Point, value: T) {
+    this.cells[y][x] = value;
+  }
+
+  clone(): Grid<T> {
+    return new Grid(this.cells.map(row => [...row]));
+  }
+
+  entries(): [Point, T][] {
+    return this.cells.flatMap((row, y) =>
+      row.map((cell, x): [Point, T] => [new Point(x, y), cell]),
+    );
+  }
+
   findAll(value: T): Point[] {
     const points: Point[] = [];
     for (let y = 0; y < this.height; y++) {
-      for (let x = 0; x < this.width; x++) {
+      for (let x = 0; x < this.cells[y].length; x++) {
         if (this.cells[y][x] === value) {
           points.push(new Point(x, y));
         }
