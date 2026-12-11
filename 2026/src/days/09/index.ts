@@ -172,7 +172,7 @@ function mainPathReachesAllBrokenTraces(
   grid: Grid<string>,
   start: Point,
 ): boolean {
-  const mainPath = new Set([start.key()]);
+  const mainPath = new Set([start.key]);
   const openEnds = getConnections(grid, start)
     .map(direction =>
       getOpenEnd(followTrace(grid, start, start.add(direction), mainPath)),
@@ -182,7 +182,7 @@ function mainPathReachesAllBrokenTraces(
     return true;
   }
 
-  const seen = new Set(openEnds.map(end => end.key()));
+  const seen = new Set(openEnds.map(end => end.key));
   const queue = [...openEnds];
   while (queue.length > 0) {
     const brokenTrace = queue.shift()!;
@@ -193,8 +193,8 @@ function mainPathReachesAllBrokenTraces(
         neighbor,
         mainPath,
       );
-      if (next && !seen.has(next.key())) {
-        seen.add(next.key());
+      if (next && !seen.has(next.key)) {
+        seen.add(next.key);
         queue.push(next);
       }
     }
@@ -214,7 +214,7 @@ function getReachableBrokenTrace(
   }
 
   if (
-    mainPath.has(neighbor.key()) ||
+    mainPath.has(neighbor.key) ||
     getNeighborState(grid, brokenTrace, neighbor) !== "connected"
   ) {
     return undefined;
@@ -257,7 +257,7 @@ function followTrace(
       return { kind: "closed", length };
     }
 
-    visited?.add(current.key());
+    visited?.add(current.key);
     previous = current;
     current = exits[1 - backIndex];
     length++;
@@ -271,7 +271,7 @@ function getOpenEnd(walk: WalkResult): Point | undefined {
 function getConnections(grid: Grid<string>, point: Point): Point[] {
   const connections = SHAPE_CONNECTIONS.get(grid.get(point) ?? "");
   if (!connections) {
-    throw new Error(`no trace at ${point.key()}`);
+    throw new Error(`no trace at ${point.key}`);
   }
   return connections;
 }

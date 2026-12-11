@@ -25,7 +25,7 @@ export class Point {
     return this.x === other.x && this.y === other.y;
   }
 
-  key(): string {
+  get key(): string {
     return `${this.x},${this.y}`;
   }
 

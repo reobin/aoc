@@ -45,6 +45,23 @@ describe("Grid", () => {
     ]);
   });
 
+  test("bfs maps each reachable cell to its distance", () => {
+    const maze = Grid.parse("..#\n#..\n.#.");
+    expect(maze.bfs(new Point(0, 0), { walls: ["#"] })).toEqual(
+      new Map([
+        ["0,0", 0],
+        ["1,0", 1],
+        ["1,1", 2],
+        ["2,1", 3],
+        ["2,2", 4],
+      ]),
+    );
+  });
+
+  test("bfs without walls reaches every cell", () => {
+    expect(grid.bfs(new Point(0, 0)).get("1,1")).toBe(2);
+  });
+
   test("clone returns independent rows", () => {
     const copy = grid.clone();
     copy.set(new Point(0, 0), "z");

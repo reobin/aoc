@@ -17,7 +17,7 @@ describe("Point", () => {
   });
 
   test("key", () => {
-    expect(new Point(-3, 4).key()).toBe("-3,4");
+    expect(new Point(-3, 4).key).toBe("-3,4");
   });
 
   test("midpoint preserves fractional coordinates", () => {

@@ -1,7 +1,12 @@
 import { Parse } from "./parse";
 import { Point } from "./point";
+import { Search } from "./search";
 
-export class Grid<T> {
+export type BfsOptions<T> = {
+  walls?: T[];
+};
+
+export class Grid<T = string> {
   constructor(public cells: T[][]) {}
 
   static parse(input: string): Grid<string> {
@@ -48,6 +53,17 @@ export class Grid<T> {
       }
     }
     return points;
+  }
+
+  bfs(start: Point, { walls = [] }: BfsOptions<T> = {}): Map<string, number> {
+    return Search.bfs(start, {
+      key: point => point.key,
+      next: point =>
+        point.neighbors().filter(neighbor => {
+          const cell = this.get(neighbor);
+          return cell !== undefined && !walls.includes(cell);
+        }),
+    }).distances;
   }
 
   rotate(direction: "clockwise" | "counterclockwise"): Grid<T> {
